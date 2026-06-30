@@ -1,0 +1,48 @@
+/* Custom Pages CSS (Đồng phục / Chính sách mua hàng) */
+
+.page-content-detail {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    font-family: 'Roboto', sans-serif;
+}
+
+.page-content-detail p {
+    margin-bottom: 22px;
+}
+
+.page-content-detail img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 8px;
+    margin: 24px auto;
+    display: block;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.page-content-detail h2,
+.page-content-detail h3,
+.page-content-detail h4 {
+    color: #111111;
+    margin-top: 35px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.page-content-detail h2 {
+    font-size: 24px;
+}
+
+.page-content-detail h3 {
+    font-size: 20px;
+}
+
+.page-content-detail ul,
+.page-content-detail ol {
+    margin-bottom: 22px;
+    padding-left: 20px;
+}
+
+.page-content-detail li {
+    margin-bottom: 8px;
+}

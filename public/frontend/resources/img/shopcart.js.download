@@ -1,0 +1,108 @@
+$('.c-box_viewCart .c-option_quantity').change(function () {
+
+    var quantity = parseInt($(this).val());
+    var id = $(this).attr('data-id');
+    if (quantity <= 0) $('#add_quantity_' + id).val(quantity = 1);
+    if (quantity < 7 && quantity > 0) {
+        $.ajax({
+            type: 'POST',
+            url: 'index.php?module=product&view=product&raw=1&task=changeQuantityCart',
+            dataType: 'json',
+            data: {pro_id: id, quan: quantity},
+            success: function ($json) {
+                if ($json.error == true) {
+                    //     alert($json.msg);
+                } else {
+                    $('.c-btn_cart .c-amount_cart').html('(' + $json.total + ')');
+                    $('.c-box_viewCart .c-box_shopping--cart').html($json.html);
+
+                    // $(".c-modal_overlay").toggle();
+                    // $(".menu_header .c-box_viewCart").toggle(400);
+                    $(".c-box_search .search-box").hide('slow');
+
+                    // setTimeout(function () {
+                    //     $('.c-btn_cart .c-alert_addCart').addClass('hide');
+                    //     // location.reload();
+                    //     //  // $('.c-btn_cart .c-alert_addCart span').remove();
+                    // }, 2500)
+                }
+                //
+                // $('#checkadd_quantity_' + id).html(quan);
+                // $('#add_quantity_' + id).val(quan);
+                // window.location.reload(true);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+            if (window.console) {
+                console.error('[cart-edel] ajax_error', {
+                    status: XMLHttpRequest ? XMLHttpRequest.status : null,
+                    textStatus: textStatus,
+                    errorThrown: errorThrown,
+                    responseText: XMLHttpRequest ? XMLHttpRequest.responseText : null
+                });
+            }
+                alert('Có lỗi trong quá trình tải lên máy chủ. Xin bạn vui lòng kiểm tra lại kết nối.');
+            }
+        });
+    }
+    return false;
+
+
+})
+
+
+$(".c-del_incart").click(function () {
+    $a = $(this).attr("data-tr");
+    // $("." + $a).hide();
+    var load = $(this).attr('data-load');
+    var $id = $(this).attr("data-id");
+    $.ajax({
+        type: 'POST',
+        dataType: 'json',
+        url: '/index.php?module=product&view=product&task=edel&raw=1',
+        dataFilter: function (rawResponse) {
+            if (window.console) {
+                console.log('[cart-edel] raw_response', rawResponse);
+            }
+            if (typeof rawResponse === 'string') {
+                rawResponse = rawResponse.replace(/^\uFEFF/, '');
+                var firstJson = rawResponse.indexOf('{');
+                if (firstJson > 0) {
+                    rawResponse = rawResponse.substring(firstJson);
+                }
+            }
+            if (window.console) {
+                console.log('[cart-edel] raw_response_sanitized', rawResponse);
+            }
+            return rawResponse;
+        },
+        data: "id=" + $id,
+        success: function (data) {
+            $('.c-btn_cart .c-amount_cart').html('(' + data.total + ')');
+            $('.c-box_viewCart .c-box_shopping--cart').html( data.html);
+            if (window.console) {
+                console.log('[cart-edel] success', {
+                    debug_id: data.debug_id || null,
+                    total: data.total,
+                    has_html: !!data.html
+                });
+            }
+            if(load == 1){
+                window.location.reload(true);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            if (window.console) {
+                console.error('[cart-edel] ajax_error', {
+                    status: XMLHttpRequest ? XMLHttpRequest.status : null,
+                    textStatus: textStatus,
+                    errorThrown: errorThrown,
+                    responseText: XMLHttpRequest ? XMLHttpRequest.responseText : null
+                });
+            }
+            alert('Có lỗi trong quá trình tải lên máy chủ. Xin bạn vui lòng kiểm tra lại kết nối.');
+        }
+    });
+});
+
+
+

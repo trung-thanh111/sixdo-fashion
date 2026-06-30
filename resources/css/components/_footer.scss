@@ -1,0 +1,95 @@
+footer.c-footer {
+    background: #f6f3e4;
+    padding-top: 50px;
+    padding-bottom: 40px;
+    border-top: 1px solid #e3ddbb;
+    font-family: var(--second-font), sans-serif;
+
+    .sitemap {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 30px;
+
+        .item {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 15px;
+
+            .c-title {
+                font-family: var(--second-font), sans-serif;
+                font-weight: bold;
+                text-transform: uppercase;
+                margin-bottom: 15px;
+                font-size: 14px;
+                color: #212121;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                padding-bottom: 8px;
+            }
+
+            .c-info {
+                ul.block-menu {
+                    padding: 0;
+                    margin: 0;
+                    list-style: none;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+
+                    li {
+                        a {
+                            font-size: 13px;
+                            color: #666;
+                            text-transform: uppercase;
+                            transition: color 0.3s ease;
+
+                            &:hover {
+                                color: #212121;
+                                text-decoration: none;
+                            }
+                        }
+                    }
+                }
+
+                .c-social {
+                    display: inline-block;
+                    margin-right: 10px;
+                    transition: transform 0.3s ease;
+
+                    &:hover {
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+    }
+
+    .copyright {
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid #e3ddbb;
+        padding: 20px;
+        margin-top: 20px;
+
+        span {
+            font-size: 12px;
+            color: #888;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    footer.c-footer {
+        padding-top: 30px;
+
+        .sitemap {
+            flex-direction: column;
+            gap: 20px;
+
+            .item {
+                min-width: 100%;
+            }
+        }
+    }
+}
